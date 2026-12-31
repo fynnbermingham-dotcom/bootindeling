@@ -1,0 +1,2 @@
+const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
+(async () => { const [, , url, out, w, h, js] = process.argv, b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch()); const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 2 }); p.on('pageerror', e => console.log(e.message)); await p.goto(url); if (js) await p.evaluate(js); await p.waitForTimeout(400); await p.screenshot({ path: out }); await b.close(); })();

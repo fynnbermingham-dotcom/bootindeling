@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bootindeling</title>
+<meta name="claude:search" content="Dutch mobile web app that divides a sailing class over boats (bootindeling). Add Picos, Bics, a keelboat and motorboats to the water, drag students into boats by hand or let one button fill them in, lock places, reshuffle and save each lesson. Side-view boats with their real sails on blue water below a reed bank.">
+<meta name="theme-color" content="#bfe3f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bootindeling">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="titel">Bootindeling</h1>
+  <button id="undo" data-a="undo" class="plain" disabled>Ongedaan</button>
+</header>
+<div id="fout" role="alert" hidden></div>
+<main id="view"></main>
+<div id="onder">
+  <div id="actie"></div>
+  <nav aria-label="Schermen">
+    <button data-tab="water">Water</button>
+    <button data-tab="groep">Groep</button>
+    <button data-tab="vloot">Vloot</button>
+    <button data-tab="lessen">Lessen</button>
+  </nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="sheet"><form method="dialog" id="sheetin"></form></dialog>
+<noscript>Zet JavaScript aan om Bootindeling te gebruiken.</noscript>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="boten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
